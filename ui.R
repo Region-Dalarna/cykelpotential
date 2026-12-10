@@ -4,6 +4,10 @@
 
 source('global.R')
 
+APP_BESKRIVNING <- 'Visar hur många som skulle kunna cykla eller elcykla till skola eller arbete inom valda tids- och avståndsgränser i Dalarnas län.'
+
+APP_TITEL <- 'Cykelpotential'
+
 # ------------------------------------------------------------------
 # Konfiguration för alla analysflikar
 # (single source of truth – lägg till/ta bort flikar här)
@@ -375,6 +379,22 @@ om_panel_ui <- function() {
         open = FALSE,
 
         bslib::accordion_panel(
+          title = "Vilka består urvalet i analysen av?",
+          tagList(
+            p(paste(
+              "Urvalet i analysen baseras på SCB:s registerdata över var befolkningen bor och var de arbetar eller går i skola.",
+              "Urvalet som ligger till grund för analysen är något mindre än den totala befolkningen som är sysselsatt eller studerar.",
+              "Det beror på tre filtreringar:"
+            )),
+            tags$ol(
+              tags$li("Observationer där bostadens eller målpunktens koordinater saknas eller är ogiltiga har tagits bort."),
+              tags$li("Observationer där bostad och målpunkt ligger i samma ruta har tagits bort, eftersom ingen pendling sker."),
+              tags$li("Observationer där bostaden eller målpunkten ligger mer än 5 km utanför Dalarnas län har tagits bort.")
+            )
+          )
+        ),
+
+        bslib::accordion_panel(
           title = "Visar resultatet hur många som faktiskt cyklar?",
           paste(
             "Nej. Cykelpotentialen är en möjlighetsanalys: den visar hur många som skulle",
@@ -497,6 +517,7 @@ om_panel_ui <- function() {
 # ------------------------------------------------------------------
 shinyUI(
   fluidPage(
+    title = APP_TITEL,  # webbläsarflikens rubrik
     theme = bslib::bs_theme(version = 5),
 
     shiny::tags$head(
@@ -507,7 +528,8 @@ shinyUI(
       shiny::tags$link(
         rel  = 'stylesheet',
         href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'
-      )
+      ),
+      telemetri_ui(telemetry)
     ),
 
     # ---- Global spinner-overlay ----------------------------------------
@@ -520,13 +542,12 @@ shinyUI(
     # ---- Header (matchar .rd-header i regiondalarna_ruf.css) --------------
     shiny::tags$div(
       class = 'rd-header',
-      shiny::tags$div(class = 'rd-header__title', 'Cykelpotential'),
+      shiny::tags$div(class = 'rd-header__title', APP_TITEL),
       shiny::tags$a(
         class  = 'rd-header__right',
         href   = 'https://www.regiondalarna.se',
         target = '_blank',
-        shiny::tags$img(src = 'logo_liggande_fri_vit.png', alt = 'Region Dalarna'),
-        shiny::tags$span('Samhällsanalys')
+        shiny::tags$img(src = 'logo_liggande_fri_vit.png', alt = 'Region Dalarna')
       )
     ),
 

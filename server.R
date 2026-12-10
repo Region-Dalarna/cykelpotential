@@ -124,7 +124,7 @@ berakna_lanssnitt <- function(cykel_data, varde_kol, granser, skolform = NULL) {
 startsida_stat <- function(cykel_data, varde_kol, granser, grans, skolform = NULL) {
   lans      <- berakna_lanssnitt(cykel_data, varde_kol, granser, skolform)
   huvud_kol <- paste0("andel_", grans)
-  round(lans[[huvud_kol]] * 100, 0)
+  round(lans[[huvud_kol]] * 100, 1)
 }
 # ------------------------------------------------------------------
 # Generisk barplot
@@ -321,6 +321,7 @@ bind_kommunkarta_deso <- function(map_id, cykel_data, deso_niva, input, session,
 # SERVER
 # =============================================================
 shinyServer(function(input, output, session) {
+  rdshinyappar::telemetri_server(telemetry, navigation_id = "nav", forsta_flik = "Start")
 
   thematic::thematic_shiny()
 
@@ -389,7 +390,7 @@ shinyServer(function(input, output, session) {
     )
 
     leaflet() %>%
-      addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
+      lagg_till_bakgrundskarta() %>%
       setView(lng = 14.0, lat = 61.5, zoom = 7) %>%
       htmlwidgets::onRender("
         function(el, x) {
@@ -462,12 +463,10 @@ shinyServer(function(input, output, session) {
       hideGroup("tatorter")
   })
 
-  # ---- Delad karta: byt bakgrund utan att röra rutter/zoom ----
-  observeEvent(input$basemap_delad, {
-    leafletProxy("delad_karta") %>%
-      clearTiles() %>%
-      addProviderTiles(providers$Esri.WorldGrayCanvas)
-  }, ignoreInit = TRUE)
+  # ---- Delad karta: bakgrunden ----
+  # Bakgrunden (lagg_till_bakgrundskarta(), OpenFreeMap) läggs till när kartan ritas och kan inte bytas via
+  # leafletProxy() (clearTiles() tar inte bort den). Kartbakgrunden har bara valet "Ljus" i dag, så ingen
+  # växling behövs. Läggs fler val till måste kartan ritas om (renderLeaflet) när valet ändras.
 
   # ---- Delad karta: uppdatera vid flikbyte / val ----
   observe({
