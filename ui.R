@@ -576,6 +576,8 @@ shinyUI(
         href = 'mailto:samhallsanalys@regiondalarna.se',
         'samhallsanalys@regiondalarna.se'
       )
-    )
+    ),
+    # ---- Julspecial (tas bort efter 6 januari) ----------------------------
+    julspecial()
   )
 )

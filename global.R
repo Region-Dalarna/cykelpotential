@@ -21,6 +21,9 @@ library(sf)
 #source("https://raw.githubusercontent.com/Region-Dalarna/funktioner/main/func_shinyappar.R", encoding = "utf-8", echo = FALSE)
 library(rdshinyappar)
 
+# Julspecial
+source("jul.R", encoding = "UTF-8")
+
 # ---- Telemetri (användningsstatistik, se Adminportalen) --------------------
 telemetry <- skapa_telemetry("cykelpotential")
 
