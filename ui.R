@@ -577,6 +577,6 @@ shinyUI(
         'samhallsanalys@regiondalarna.se'
       )
     ),
-    julspecial(figur = 'cykel')
+    sasongspynt(app_namn = 'cykelpotential')
   )
 )
